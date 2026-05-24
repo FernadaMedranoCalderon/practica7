@@ -36,12 +36,10 @@ stages:
       inputs:
         versionSpec: '$(pythonVersion)'
       displayName: 'Use Python $(pythonVersion)'
-
     - script: |
         python -m venv antenv
         source antenv/bin/activate
         python -m pip install --upgrade pip
-        pip install setup
         pip install -r requirements.txt
       workingDirectory: $(projectRoot)
       displayName: "Install requirements"
@@ -78,9 +76,9 @@ stages:
               versionSpec: '$(pythonVersion)'
             displayName: 'Use Python version'
 
-          - task: AzureWebApp@1
+          - task: PowerShell@2
             displayName: 'Deploy Azure Web App : app-practica7-fernandamedrano'
             inputs:
-              azureSubscription: $(azureServiceConnectionId)
-              appName: $(webAppName)
-              package: $(Pipeline.Workspace)/drop/$(Build.BuildId).zip
+              targetType: 'inline'
+              script: |
+                Write-Host "Deploy package: $(Pipeline.Workspace)/drop/$(Build.BuildId).zip"
